@@ -87,16 +87,62 @@ const openDemoFile = (page) =>
   });
 
 // Lays an invisible box over a part that no single element covers, for `target`.
-const place = (page, { x, y, width, height }) =>
+const place = (page, id, { x, y, width, height }) =>
   page.evaluate(
-    (box) => {
+    ({ id, box }) => {
       const mark = document.createElement("div");
-      mark.id = "glossary-mark";
+      mark.id = id;
       mark.style.cssText = `position: absolute; left: ${box.x}px; top: ${box.y}px; width: ${box.width}px; height: ${box.height}px`;
       document.body.append(mark);
     },
-    { x, y, width, height }
+    { id, box: { x, y, width, height } }
   );
+
+// The paragraph is as wide as the page, so mark only its text.
+const markDescription = async (page) =>
+  place(
+    page,
+    "description-mark",
+    await page.locator("p.italic").evaluate((paragraph) => {
+      const range = document.createRange();
+      range.selectNodeContents(paragraph);
+      return range.getBoundingClientRect().toJSON();
+    })
+  );
+
+async function markMouselessButtons(page) {
+  const load = await page.getByRole("button", { name: "Load from Mouseless" }).boundingBox();
+  const save = await page.getByRole("button", { name: "Save to Mouseless" }).boundingBox();
+  await place(page, "mouseless-mark", { ...load, width: save.x + save.width - load.x });
+}
+
+// The free area beside the primary grid, where nothing covers the pattern.
+async function showPattern(page) {
+  await showLayout(page, smallLayout);
+  await place(page, "pattern-mark", { x: 560, y: 500, width: 680, height: 240 });
+}
+
+// Too few letters hide the primary grid. The gap it leaves lies between Level 1 and Subgrid.
+async function breakLevel1(page) {
+  await page.locator(lettersOf("Level 1")).fill("ASDFG");
+  await page.locator(".inline-grid").nth(1).waitFor({ state: "detached" });
+  const above = await page.locator(panel("Level 1")).boundingBox();
+  const below = await page.locator(panel("Subgrid")).boundingBox();
+  const top = above.y + above.height + 12;
+  await place(page, "gap-mark", { x: above.x, y: top, width: above.width, height: below.y - 12 - top });
+}
+
+async function openFile(page) {
+  await openDemoFile(page);
+  await holdMessages(page);
+  await page.getByRole("button", { name: "Open config.yaml" }).click();
+}
+
+async function failToSave(page) {
+  await connect(page, { success: false, error: "Failed to save to Mouseless" });
+  await holdMessages(page);
+  await page.getByRole("button", { name: "Save to Mouseless" }).click();
+}
 
 const openYaml = (page) => page.getByRole("button", { name: "View YAML" }).click();
 
@@ -109,6 +155,14 @@ const toolbar = "src/components/MouselessBar.tsx";
 const settings = "src/components/GridInput.tsx";
 const grid = "src/components/GridDisplay.tsx";
 const yaml = "src/components/YamlModal.tsx";
+const presets = "src/presets.ts";
+
+const buttons = `${toolbar}#<div className="flex flex-wrap items-center gap-2">`;
+const location = `${toolbar}#<div className="flex items-center gap-2">`;
+const messages = [`${toolbar}#{statusMessage && (`, `${toolbar}#const showStatus =`];
+const letters = `${settings}#<input`;
+const levelError = [`${settings}#{error && (`, "src/utils/gridGenerator.ts#export function buildLevelGrid"];
+const yamlText = "src/utils/yamlConfig.ts#export function generateMouselessGridYaml";
 
 const config = {
   url: process.env.GLOSSARY_URL ?? `http://localhost:${port}`,
@@ -121,61 +175,94 @@ const config = {
   context: { permissions: ["clipboard-read", "clipboard-write"] },
   setup: (page) => answerConfig(page),
 
+  shared: "src/index.css",
+
+  screens: {
+    Editor: {
+      viewport: { width: 1280, height: 900 },
+      prepare: markDescription,
+      parts: ["T01", "T02", "T03", "T04", "T05", "S01", "L01", "L02", "L03", "L04"],
+    },
+    "Whole page, small custom layout": {
+      viewport: { width: 1280, height: 1220 },
+      prepare: showPattern,
+      parts: ["T07", "G01", "G02", "G03"],
+    },
+    "Too few letters in Level 1": { prepare: breakLevel1, parts: ["L06", "L07", "G04"] },
+    "After opening a file": { prepare: openFile, parts: ["S03", "S04"] },
+    "Connected to Mouseless, save failed": {
+      async prepare(page) {
+        await failToSave(page);
+        await markMouselessButtons(page);
+      },
+      parts: ["T06", "S02", "S05"],
+    },
+    "YAML window": { prepare: openYaml, parts: ["Y01", "Y02", "Y03", "Y04"] },
+  },
+
   captures: {
-    T01: { source: app, target: "div:has(> h1)", spotlight: true, viewport: { width: 800, height: 700 } },
-    T02: { source: toolbar, target: bar, spotlight: true, viewport: { width: 800, height: 700 } },
-    T03: { source: [toolbar, "src/presets.ts"], target: "div:has(> #preset-select)", spotlight: true },
+    T01: {
+      source: `${app}#<div className="flex justify-between items-center mb-2">`,
+      target: "div:has(> h1)",
+      spotlight: true,
+      viewport: { width: 800, height: 700 },
+    },
+    T02: {
+      source: `${toolbar}#<div className="mb-6 p-4`,
+      target: bar,
+      spotlight: true,
+      viewport: { width: 800, height: 700 },
+    },
+    T03: {
+      source: [`${toolbar}#<div className="flex items-center gap-3">`, presets],
+      target: "div:has(> #preset-select)",
+      spotlight: true,
+    },
     T04: {
-      source: [app, "src/presets.ts"],
-      target: "#glossary-mark",
+      source: [`${app}#{activePreset && (`, presets],
+      target: "#description-mark",
       spotlight: true,
       async prepare(page) {
         await page.locator("#preset-select").selectOption("classic");
-        // The paragraph is as wide as the page, so mark only its text.
-        const text = await page.locator("p.italic").evaluate((paragraph) => {
-          const range = document.createRange();
-          range.selectNodeContents(paragraph);
-          return range.getBoundingClientRect().toJSON();
-        });
-        await place(page, text);
+        await markDescription(page);
       },
     },
     T05: {
-      source: toolbar,
+      source: buttons,
       target: "div:has(> button[title^='Copy grid_configs'])",
       spotlight: true,
     },
     T06: {
-      source: toolbar,
-      target: "#glossary-mark",
+      source: buttons,
+      target: "#mouseless-mark",
       spotlight: true,
       async prepare(page) {
         await connect(page);
-        const load = await page.getByRole("button", { name: "Load from Mouseless" }).boundingBox();
-        const save = await page.getByRole("button", { name: "Save to Mouseless" }).boundingBox();
-        await place(page, { ...load, width: save.x + save.width - load.x });
+        await markMouselessButtons(page);
       },
     },
-    S01: { source: toolbar, target: "span:text('Default config location')", spotlight: true },
+    T07: {
+      source: ["src/index.css#body::before {", "src/logo.svg"],
+      target: "#pattern-mark",
+      spotlight: true,
+      prepare: showPattern,
+    },
+    S01: { source: location, target: "span:text('Default config location')", spotlight: true },
     S02: {
-      source: toolbar,
+      source: location,
       target: "div:has(> span:text('Connected to local config'))",
       spotlight: true,
       viewport: { width: 1000, height: 700 },
       prepare: (page) => connect(page),
     },
     S03: {
-      source: toolbar,
+      source: location,
       target: "div:has(> span:text('Bound to open file'))",
       spotlight: true,
-      async prepare(page) {
-        await openDemoFile(page);
-        await holdMessages(page);
-        await page.getByRole("button", { name: "Open config.yaml" }).click();
-      },
+      prepare: openFile,
     },
     S04: {
-      source: toolbar,
+      source: messages,
       target: "span.text-green-400",
       spotlight: true,
       async prepare(page) {
@@ -183,47 +270,49 @@ const config = {
         await page.getByRole("button", { name: "Copy YAML" }).click();
       },
     },
-    S05: {
-      source: toolbar,
-      target: "span.text-red-400",
+    S05: { source: messages, target: "span.text-red-400", spotlight: true, prepare: failToSave },
+    L01: {
+      source: [`${settings}#<div className="mb-6 p-4`, `${app}#<div className="grid grid-cols-1`],
+      target: panel("Level 1"),
       spotlight: true,
-      async prepare(page) {
-        await connect(page, { success: false, error: "Failed to save to Mouseless" });
-        await holdMessages(page);
-        await page.getByRole("button", { name: "Save to Mouseless" }).click();
-      },
     },
-    L01: { source: settings, target: panel("Level 1") },
-    L02: { source: settings, target: lettersOf("Level 1"), spotlight: true },
+    L02: { source: letters, target: lettersOf("Level 1"), spotlight: true },
     L03: {
       source: "src/components/NumberInput.tsx",
       target: `${panel("Level 1")} div.flex-1:has-text("Columns")`,
       spotlight: true,
     },
-    L04: { source: settings, target: `${panel("Level 2")} button:text("Clear to inherit")`, spotlight: true },
+    L04: {
+      source: `${settings}#{fallbackLetters && !isInheriting && (`,
+      target: `${panel("Level 2")} button:text("Clear to inherit")`,
+      spotlight: true,
+    },
     L05: {
-      source: settings,
+      source: [`${settings}#{isInheriting && (`, letters],
       target: panel("Level 2"),
+      spotlight: true,
       // A preset whose Level 2 has no letters of its own.
       prepare: (page) => page.locator("#preset-select").selectOption("position_based_16_9"),
     },
     L06: {
-      source: settings,
+      source: levelError,
       target: `${panel("Level 1")} div.bg-red-600`,
       spotlight: true,
       prepare: (page) => page.locator(lettersOf("Level 1")).fill("ASDFG"),
     },
     L07: {
-      source: settings,
+      source: letters,
       target: lettersOf("Level 1"),
+      spotlight: true,
       prepare: (page) => page.locator(lettersOf("Level 1")).focus(),
     },
     G01: {
-      source: [grid, app],
+      source: [grid, `${app}#title="Primary Grid"`],
       target: ".inline-grid >> nth=0",
+      spotlight: true,
       prepare: (page) => showLayout(page, smallLayout),
     },
-    G02: { source: [grid, app], target: ".inline-grid >> nth=1" },
+    G02: { source: [grid, `${app}#title="Subgrid"`], target: ".inline-grid >> nth=1", spotlight: true },
     G03: {
       source: grid,
       target: ".inline-grid > div:nth-child(8) >> nth=0",
@@ -231,25 +320,22 @@ const config = {
       prepare: (page) => showLayout(page, smallLayout),
     },
     G04: {
-      source: [app, grid],
-      target: "#glossary-mark",
+      source: [`${app}#useEffect(() => {`, `${grid}#if (grid.length === 0)`],
+      target: "#gap-mark",
       spotlight: true,
-      async prepare(page) {
-        await page.locator(lettersOf("Level 1")).fill("ASDFG");
-        await page.locator(".inline-grid").nth(1).waitFor({ state: "detached" });
-        // The gap between the Level 1 and Subgrid panels, where the primary grid was.
-        const above = await page.locator(panel("Level 1")).boundingBox();
-        const below = await page.locator(panel("Subgrid")).boundingBox();
-        const top = above.y + above.height + 6;
-        await place(page, { x: above.x, y: top, width: above.width, height: below.y - 6 - top });
-      },
+      prepare: breakLevel1,
     },
-    Y01: { source: yaml, target: yamlWindow, prepare: openYaml },
-    Y02: { source: yaml, target: `${yamlWindow} pre`, spotlight: true, prepare: openYaml },
-    Y03: { source: yaml, target: `${yamlWindow} p`, spotlight: true, prepare: openYaml },
-    Y04: { source: yaml, target: `${yamlWindow} div.justify-end`, spotlight: true, prepare: openYaml },
+    Y01: { source: `${yaml}#<div className="fixed inset-0`, target: yamlWindow, prepare: openYaml },
+    Y02: { source: [`${yaml}#<pre`, yamlText], target: `${yamlWindow} pre`, spotlight: true, prepare: openYaml },
+    Y03: { source: `${yaml}#<p className`, target: `${yamlWindow} p`, spotlight: true, prepare: openYaml },
+    Y04: {
+      source: `${yaml}#<div className="flex justify-end`,
+      target: `${yamlWindow} div.justify-end`,
+      spotlight: true,
+      prepare: openYaml,
+    },
     Y05: {
-      source: yaml,
+      source: [`${yaml}#<div className="flex justify-end`, `${yaml}#const handleCopy =`],
       target: `${yamlWindow} button:text("Copied to Clipboard")`,
       spotlight: true,
       async prepare(page) {
@@ -261,7 +347,7 @@ const config = {
   },
 };
 
-for (const capture of Object.values(config.captures)) {
+for (const capture of [...Object.values(config.captures), ...Object.values(config.screens)]) {
   const { prepare } = capture;
   capture.prepare = async (page) => {
     await steady(page);

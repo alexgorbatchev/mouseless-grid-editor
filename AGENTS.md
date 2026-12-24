@@ -8,8 +8,4 @@
 
 ## Interface glossary
 
-- `glossary/` holds the visual glossary of the interface. A code in a request, such as `G03`, names its entry in `glossary/site/entries.js`.
-- A change to the interface updates the glossary in the same commit:
-  - Changed part: run `just glossary CODE...` to refresh its picture, and correct its text. Match changed files with `source` in `glossary/captures.mjs`.
-  - New part worth naming: add an entry and a capture under the next unused code of its group, then photograph it.
-  - Removed part: delete its entry, capture and picture, and add its code to `retired`. Never reuse or renumber a code.
+Codes such as `G03` refer to entries in `glossary/site/entries.js`; `glossary/captures.mjs` names their source. In the same commit as an interface change, run `just glossary CODE...` for the changed parts, look at the new pictures and correct the text. Give a new part an entry and a capture. For a removed part, delete its entry, capture and media, and add its code to `retired`. Never renumber or reuse a code.

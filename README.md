@@ -60,7 +60,7 @@ bun start
 
 # Interface Glossary
 
-[`glossary/site`](glossary/site) names the parts of the interface, each with a picture and a short code to use in change requests. Serve that directory over HTTP to browse it, for example with `devhost start`. `just glossary` photographs the interface again; it needs Node 22 or later, `ffmpeg`, and Playwright's Chromium (`bun run playwright install chromium`).
+[`glossary/site`](glossary/site) names the parts of the interface, each with a picture and a short code to use in change requests. Serve that directory over HTTP to browse it, for example with `devhost start`. `just glossary` photographs the interface again; it needs Node 22 or later, `ffmpeg` 5.1 or later, and Playwright's Chromium (`bun run playwright install chromium`).
 
 # Configuration
 

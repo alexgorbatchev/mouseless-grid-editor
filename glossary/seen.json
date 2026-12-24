@@ -1,0 +1,102 @@
+{
+  "G01": {
+    "src/components/GridDisplay.tsx": "c7407cfbee5f",
+    "src/App.tsx#title=\"Primary Grid\"": "0790a3ed9c8d"
+  },
+  "G02": {
+    "src/components/GridDisplay.tsx": "c7407cfbee5f",
+    "src/App.tsx#title=\"Subgrid\"": "a2936f2af45d"
+  },
+  "G03": {
+    "src/components/GridDisplay.tsx": "c7407cfbee5f"
+  },
+  "G04": {
+    "src/App.tsx#useEffect(() => {": "69c6b86ed5a1",
+    "src/components/GridDisplay.tsx#if (grid.length === 0)": "116df4553929"
+  },
+  "L01": {
+    "src/components/GridInput.tsx#<div className=\"mb-6 p-4": "4a97f3c12d2b",
+    "src/App.tsx#<div className=\"grid grid-cols-1": "d2390b629d5d"
+  },
+  "L02": {
+    "src/components/GridInput.tsx#<input": "b341283297a3"
+  },
+  "L03": {
+    "src/components/NumberInput.tsx": "b5026260fa9b"
+  },
+  "L04": {
+    "src/components/GridInput.tsx#{fallbackLetters && !isInheriting && (": "c6180458be48"
+  },
+  "L05": {
+    "src/components/GridInput.tsx#{isInheriting && (": "415eabafc91f",
+    "src/components/GridInput.tsx#<input": "b341283297a3"
+  },
+  "L06": {
+    "src/components/GridInput.tsx#{error && (": "b4995a9a9271",
+    "src/utils/gridGenerator.ts#export function buildLevelGrid": "eb0f29a90e93"
+  },
+  "L07": {
+    "src/components/GridInput.tsx#<input": "b341283297a3"
+  },
+  "S01": {
+    "src/components/MouselessBar.tsx#<div className=\"flex items-center gap-2\">": "339d84209165"
+  },
+  "S02": {
+    "src/components/MouselessBar.tsx#<div className=\"flex items-center gap-2\">": "339d84209165"
+  },
+  "S03": {
+    "src/components/MouselessBar.tsx#<div className=\"flex items-center gap-2\">": "339d84209165"
+  },
+  "S04": {
+    "src/components/MouselessBar.tsx#{statusMessage && (": "f98bd743e764",
+    "src/components/MouselessBar.tsx#const showStatus =": "d2dcd1575aa3"
+  },
+  "S05": {
+    "src/components/MouselessBar.tsx#{statusMessage && (": "f98bd743e764",
+    "src/components/MouselessBar.tsx#const showStatus =": "d2dcd1575aa3"
+  },
+  "T01": {
+    "src/App.tsx#<div className=\"flex justify-between items-center mb-2\">": "768d952dd57f"
+  },
+  "T02": {
+    "src/components/MouselessBar.tsx#<div className=\"mb-6 p-4": "067e3a3dd3f6"
+  },
+  "T03": {
+    "src/components/MouselessBar.tsx#<div className=\"flex items-center gap-3\">": "02155256e156",
+    "src/presets.ts": "a5500b165885"
+  },
+  "T04": {
+    "src/App.tsx#{activePreset && (": "674ef551afa1",
+    "src/presets.ts": "a5500b165885"
+  },
+  "T05": {
+    "src/components/MouselessBar.tsx#<div className=\"flex flex-wrap items-center gap-2\">": "0f4d51f873e7"
+  },
+  "T06": {
+    "src/components/MouselessBar.tsx#<div className=\"flex flex-wrap items-center gap-2\">": "0f4d51f873e7"
+  },
+  "T07": {
+    "src/index.css#body::before {": "ddb41b98603d",
+    "src/logo.svg": "6395a2d7c170"
+  },
+  "Y01": {
+    "src/components/YamlModal.tsx#<div className=\"fixed inset-0": "700eb0cb216e"
+  },
+  "Y02": {
+    "src/components/YamlModal.tsx#<pre": "75ec3d1b3193",
+    "src/utils/yamlConfig.ts#export function generateMouselessGridYaml": "2dc86a6128af"
+  },
+  "Y03": {
+    "src/components/YamlModal.tsx#<p className": "4c72c329596c"
+  },
+  "Y04": {
+    "src/components/YamlModal.tsx#<div className=\"flex justify-end": "7cd28481316c"
+  },
+  "Y05": {
+    "src/components/YamlModal.tsx#<div className=\"flex justify-end": "7cd28481316c",
+    "src/components/YamlModal.tsx#const handleCopy =": "74ee1193924f"
+  },
+  "shared": {
+    "src/index.css": "f9978b1169ed"
+  }
+}
