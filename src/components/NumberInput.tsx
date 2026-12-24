@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 type NumberInputProps = {
   label: string;
   value: number;
@@ -7,6 +9,8 @@ type NumberInputProps = {
 };
 
 export function NumberInput({ label, value, onChange, min = 1, max }: NumberInputProps) {
+  const inputId = useId();
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     if (val === "") {
@@ -25,17 +29,17 @@ export function NumberInput({ label, value, onChange, min = 1, max }: NumberInpu
   };
 
   return (
-    <div className="flex-1">
-      <label htmlFor={`input-${label}`} className="block text-sm mb-1">
+    <div className="flex-1 min-w-0">
+      <label htmlFor={inputId} className="block text-sm mb-1">
         {label}:
       </label>
       <div className="flex gap-2">
         <input
-          id={`input-${label}`}
+          id={inputId}
           type="text"
           value={value}
           onChange={handleChange}
-          className="flex-1 px-3 py-2 bg-[#2a2a2a] rounded border border-[#3a3a3a] focus:border-[#646cff] outline-none"
+          className="flex-1 min-w-0 px-3 py-2 bg-[#2a2a2a] rounded border border-[#3a3a3a] focus:border-[#646cff] outline-none"
         />
         <button
           type="button"
