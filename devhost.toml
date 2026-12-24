@@ -1,0 +1,10 @@
+name = "mouseless-grid-editor"
+
+[services.glossary]
+serve = "glossary/site"
+host = "mouseless-grid-editor-glossary"
+primary = true
+health.http = "/index.html"
+
+[devtools]
+idleTimeout = "0s"

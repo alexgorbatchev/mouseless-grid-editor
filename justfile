@@ -9,6 +9,20 @@ setup:
 run *args:
     bun run dev {{ args }}
 
+# Run every check without changing files
+check: glossary-check
+    bun run biome check src
+    bun run tsc
+    bun test
+
+# Photograph the interface again for the glossary, or only the given codes
+glossary *args:
+    node glossary/refresh.mjs {{ args }}
+
+# Check that glossary entries, captures and pictures agree
+glossary-check:
+    node glossary/refresh.mjs --offline
+
 # Remove ignored, reinstallable outputs and expired scratch files
 clean:
     #!/bin/sh
