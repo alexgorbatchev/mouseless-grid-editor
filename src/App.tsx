@@ -202,7 +202,7 @@ export function App() {
       </div>
 
       <div className="mb-8">
-        <GridDisplay grid={subgridData} title="Subgrid" />
+        <GridDisplay grid={subgridData} title="Subgrid Preview" />
       </div>
 
       <YamlModal isOpen={isYamlModalOpen} onClose={() => setIsYamlModalOpen(false)} yamlContent={currentYaml} />

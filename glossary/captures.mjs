@@ -149,7 +149,7 @@ const openYaml = (page) => page.getByRole("button", { name: "View YAML" }).click
 const lettersOf = (label) => `[id="${label}-letters"]`;
 const panel = (label) => `div.rounded-lg:has(${lettersOf(label)})`;
 const bar = "div.rounded-lg:has(#preset-select)";
-const yamlWindow = "div.shadow-2xl";
+const yamlWindow = "dialog";
 const app = "src/App.tsx";
 const toolbar = "src/components/MouselessBar.tsx";
 const settings = "src/components/GridInput.tsx";
@@ -312,7 +312,7 @@ const config = {
       spotlight: true,
       prepare: (page) => showLayout(page, smallLayout),
     },
-    G02: { source: [grid, `${app}#title="Subgrid"`], target: ".inline-grid >> nth=1", spotlight: true },
+    G02: { source: [grid, `${app}#title="Subgrid Preview"`], target: ".inline-grid >> nth=1", spotlight: true },
     G03: {
       source: grid,
       target: ".inline-grid > div:nth-child(8) >> nth=0",
@@ -325,7 +325,7 @@ const config = {
       spotlight: true,
       prepare: breakLevel1,
     },
-    Y01: { source: `${yaml}#<div className="fixed inset-0`, target: yamlWindow, prepare: openYaml },
+    Y01: { source: `${yaml}#<dialog`, target: yamlWindow, prepare: openYaml },
     Y02: { source: [`${yaml}#<pre`, yamlText], target: `${yamlWindow} pre`, spotlight: true, prepare: openYaml },
     Y03: { source: `${yaml}#<p className`, target: `${yamlWindow} p`, spotlight: true, prepare: openYaml },
     Y04: {

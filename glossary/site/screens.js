@@ -203,28 +203,28 @@ export const screens = [
       {
         "code": "Y01",
         "x": 304,
-        "y": 199,
+        "y": 189,
         "width": 672,
-        "height": 502
+        "height": 522
       },
       {
         "code": "Y02",
         "x": 329,
-        "y": 302,
+        "y": 312,
         "width": 622,
         "height": 320
       },
       {
         "code": "Y03",
         "x": 329,
-        "y": 268,
+        "y": 258,
         "width": 622,
-        "height": 22
+        "height": 42
       },
       {
         "code": "Y04",
         "x": 329,
-        "y": 638,
+        "y": 648,
         "width": 622,
         "height": 38
       }

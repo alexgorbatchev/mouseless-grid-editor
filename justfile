@@ -15,6 +15,10 @@ check: glossary-check
     bun run tsc
     bun test
 
+# Check the YAML window in Playwright Chromium with a synthetic configuration
+test-yaml:
+    bun run scripts/check-yaml-dialog.ts
+
 # Photograph the interface again for the glossary, or only the given codes
 glossary *args:
     node glossary/refresh.mjs {{ args }}

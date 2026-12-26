@@ -5,7 +5,7 @@
   },
   "G02": {
     "src/components/GridDisplay.tsx": "c7407cfbee5f",
-    "src/App.tsx#title=\"Subgrid\"": "a2936f2af45d"
+    "src/App.tsx#title=\"Subgrid Preview\"": "49191bfd9a01"
   },
   "G03": {
     "src/components/GridDisplay.tsx": "c7407cfbee5f"
@@ -80,20 +80,20 @@
     "src/logo.svg": "6395a2d7c170"
   },
   "Y01": {
-    "src/components/YamlModal.tsx#<div className=\"fixed inset-0": "700eb0cb216e"
+    "src/components/YamlModal.tsx#<dialog": "f9a84f2d0650"
   },
   "Y02": {
-    "src/components/YamlModal.tsx#<pre": "75ec3d1b3193",
+    "src/components/YamlModal.tsx#<pre": "00469294cab9",
     "src/utils/yamlConfig.ts#export function generateMouselessGridYaml": "2dc86a6128af"
   },
   "Y03": {
-    "src/components/YamlModal.tsx#<p className": "4c72c329596c"
+    "src/components/YamlModal.tsx#<p className": "850b82d0207a"
   },
   "Y04": {
-    "src/components/YamlModal.tsx#<div className=\"flex justify-end": "7cd28481316c"
+    "src/components/YamlModal.tsx#<div className=\"flex justify-end": "f9d117ccfba1"
   },
   "Y05": {
-    "src/components/YamlModal.tsx#<div className=\"flex justify-end": "7cd28481316c",
+    "src/components/YamlModal.tsx#<div className=\"flex justify-end": "f9d117ccfba1",
     "src/components/YamlModal.tsx#const handleCopy =": "74ee1193924f"
   },
   "shared": {

@@ -289,9 +289,9 @@ export const entries = [
     code: "Y01",
     name: "YAML window",
     description:
-      "The window that View YAML opens over the dimmed page, with the configuration ready to paste into Mouseless. ✕ closes it.",
+      "The window that View YAML opens over the dimmed page, with the configuration ready to paste into Mouseless. Focus moves to ✕. Press Escape or activate ✕ to return to View YAML.",
     adjustments: [
-      ["Closing", "Only ✕ closes it now; a click outside or Escape could too."],
+      ["Closing", "Clicking the dimmed page leaves the window open now. It could close the window too."],
       ["Form", "It covers the page now; it could be a panel at the side, next to the grid."],
     ],
     keywords: "modal dialog popup overlay backdrop export",
@@ -311,7 +311,7 @@ export const entries = [
     code: "Y03",
     name: "Paste hint",
     description:
-      "The line above the YAML code that says where in config.yaml it belongs, with file and section names in blue.",
+      "The text above the YAML code explains how to replace the grid_configs section or add it at the top level of config.yaml. Narrow windows also show how to read long lines.",
     adjustments: [
       ["Placement", "It stands above the code now; it could follow it, next to the buttons."],
       ["Detail", "It names the file and section now; it could also say where the file is."],
